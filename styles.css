@@ -1,0 +1,85 @@
+:root {
+  --bg-color: #ffffff;
+  --text-color: #000000;
+  --sidebar-bg: #f0f0f0;
+  --header-footer-bg: #4CAF50;
+  --link-color: #6a0dad;
+}
+
+#theme-toggle:checked ~ .container {
+  --bg-color: #1e1e1e;
+  --text-color: #f0f0f0;
+  --sidebar-bg: #2c2c2c;
+  --header-footer-bg: #333333;
+  --link-color: #9c88ff;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.container {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: 200px 1fr;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+  height: 100vh;
+}
+
+header {
+  grid-area: header;
+  background-color: var(--header-footer-bg);
+  color: white;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+aside {
+  grid-area: sidebar;
+  background-color: var(--sidebar-bg);
+  padding: 1rem;
+}
+
+main {
+  grid-area: main;
+  padding: 1rem;
+}
+
+footer {
+  grid-area: footer;
+  background-color: var(--header-footer-bg);
+  color: white;
+  text-align: center;
+  padding: 0.5rem;
+}
+
+a {
+  color: var(--link-color);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.theme-switch {
+  font-size: 0.9rem;
+  color: white;
+}
+
+#theme-toggle {
+  display: none;
+}
+
+.theme-label {
+  cursor: pointer;
+  user-select: none;
+}
